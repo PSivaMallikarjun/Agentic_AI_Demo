@@ -1,3 +1,59 @@
+# Agentic_AI_Demo
+
+Prepare maintenance inspection reviews. See the [local implementation guide](local-app/README.md).
+
+## How it works
+
+Prepare maintenance inspection reviews. The local implementation supports prioritize observations and request human review, with optional local model summaries.
+
+### Functional flow
+
+```mermaid
+flowchart TD
+  I["Asset observations"] --> P["Severity filtering and task planning"]
+  P --> O["Review queue and approval status"]
+```
+
+### Technical architecture
+
+```mermaid
+flowchart TD
+  O["Asset observations"] --> S["Severity validation"]
+  S --> P["Inspection task planner"]
+  P --> Q["Human review queue"]
+  P -. "Optional summary" .-> L["Local Ollama model"]
+  L --> Q
+```
+
+| Component | Responsibility |
+| --- | --- |
+| Browser or CLI | Accept input and show results |
+| Python planning workflow | Process the input |
+| Optional local Ollama | Supply data or provide local storage |
+| Human review remains required | Runtime boundary or constraint |
+
+## Quick start
+
+From local-app, run
+
+```sh
+python3 ui.py
+# CLI: observations.json contains asset and severity fields
+python3 app.py observations.json
+```
+
+Open http://127.0.0.1:7860 in your browser.
+
+## Verification
+
+Run `python3 test_app.py` from `local-app`.
+
+## Limitations
+
+The approval flag labels the review status. It does not authorize field work or execute maintenance. Model output may be inaccurate.
+
+## Original project notes
+
 # Multi-Agent System for Tower Maintenance using AI
 
 ## 📌 Overview
@@ -109,5 +165,3 @@ For contributions, create a pull request or reach out.
 ![Screenshot 2025-03-27 185835](https://github.com/user-attachments/assets/40779917-65e5-49ee-b68c-b2af71b6c67a)
 ![Screenshot 2025-03-27 234445](https://github.com/user-attachments/assets/f9440eef-3bb1-4a10-9d14-38dc233d96cb)
 ![Screenshot 2025-03-27 234824](https://github.com/user-attachments/assets/5e1eb9c2-fb49-49e3-a13d-e45cc6b42bee)
-
-
